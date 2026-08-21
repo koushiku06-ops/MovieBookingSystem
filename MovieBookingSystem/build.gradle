@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+    id 'war'
+    id 'org.gretty' version '3.0.6'
+}
+
+group = 'com.movieapp'
+version = '1.0-SNAPSHOT'
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    providedCompile 'javax.servlet:javax.servlet-api:4.0.1'
+    implementation 'javax.servlet:jstl:1.2'
+    runtimeOnly 'mysql:mysql-connector-java:8.1.0'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+        resources {
+            srcDirs = []
+        }
+    }
+}
+
+war {
+    webAppDirName = 'WebContent'
+    archiveFileName = 'MovieBookingSystem.war'
+}
+
+gretty {
+    contextPath = '/'
+    servletContainer = 'tomcat9'
+    httpPort = 8080
+    inplaceMode = 'hard'
+}
